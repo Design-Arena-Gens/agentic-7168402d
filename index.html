@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LDAP ? Lightweight Directory Access Protocol</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css" id="theme">
+    <style>
+      :root {
+        --brand: #5ee3a1;
+        --accent: #5ea7e3;
+      }
+      .reveal h1, .reveal h2, .reveal h3 { letter-spacing: 0.2px; }
+      .reveal section { font-size: 34px; }
+      .reveal .slides { text-align: left; }
+      .subtitle { color: #b3b3b3; font-size: 0.7em; margin-top: 0.4em; }
+      .badge { display:inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(94,227,161,0.15); color: var(--brand); border: 1px solid rgba(94,227,161,0.3); font-size: 0.55em; vertical-align: middle; }
+      .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+      .muted { color: #b3b3b3; }
+      .small { font-size: 0.7em; }
+      .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .hero-title { font-size: 64px; line-height: 1.05; }
+      .brand { color: var(--brand); }
+      .accent { color: var(--accent); }
+      .footer-note { position: absolute; bottom: 22px; right: 32px; font-size: 18px; color: #aaa; }
+      .dn { background: rgba(94,167,227,0.1); border: 1px solid rgba(94,167,227,0.3); padding: 8px 12px; border-radius: 8px; }
+      .tree svg text { fill: #e6e6e6; font-size: 18px; }
+      .tree .node { fill: #0f172a; stroke: #3b82f6; stroke-width: 2; }
+      .tree .node.ou { stroke: #22c55e; }
+      .tree .node.leaf { stroke: #f59e0b; }
+      .tree .edge { stroke: #64748b; stroke-width: 2; }
+      .kbd { padding: 2px 8px; border: 1px solid #555; border-bottom-width: 3px; border-radius: 6px; font-size: 0.75em; }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+
+        <!-- Folie 1 ? Titel / Einf?hrung -->
+        <section data-background-color="#0e1117">
+          <h1 class="hero-title">LDAP <span class="brand">? Lightweight Directory Access Protocol</span></h1>
+          <p class="subtitle">Kurz?berblick, Schutzziele, Struktur und Funktionsweise</p>
+          <p class="subtitle">Erstellt von: Max Mustermann ? <span class="mono">2025-11-14</span></p>
+          <p class="footer-note">Weiter mit Pfeiltasten ?</p>
+        </section>
+
+        <!-- Folie 2 ? Was ist LDAP? (Grundlagen) -->
+        <section>
+          <h2>Was ist LDAP? <span class="badge">Grundlagen</span></h2>
+          <ul>
+            <li>Protokoll zur Abfrage und Verwaltung von Verzeichnisdiensten</li>
+            <li>Typische Systeme: <span class="mono">OpenLDAP</span>, <span class="mono">Microsoft Active Directory</span></li>
+            <li>Hierarchische Struktur (baumartig, Distinguished Names &amp; Eintr?ge)</li>
+          </ul>
+          <p class="muted small">Hinweis: LDAP ist ein Anwendungsprotokoll, h?ufig ?ber TCP/389 bzw. LDAPS/636.</p>
+        </section>
+
+        <!-- Folie 3 ? Warum LDAP? (Schutzziele & Notwendigkeit) -->
+        <section>
+          <h2>Warum LDAP?</h2>
+          <div class="twocol">
+            <div>
+              <h3>Schutzziele</h3>
+              <ul>
+                <li><strong>Verf?gbarkeit</strong>: Zentrale Nutzerverwaltung f?r viele Systeme</li>
+                <li><strong>Integrit?t</strong>: Konsistente Daten, definierte Schemastruktur</li>
+                <li><strong>Vertraulichkeit</strong>: Zugriffskontrollen, Verschl?sselung via LDAPS/TLS</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Notwendigkeit</h3>
+              <ul>
+                <li>Unternehmensweite Benutzer- und Gruppenverwaltung</li>
+                <li>Skalierbare zentrale Authentifizierung (SSO, Apps, Ger?te)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Folie 4 ? LDAP-Struktur grafisch dargestellt -->
+        <section>
+          <h2>LDAP-Struktur <span class="badge">grafisch</span></h2>
+          <div class="tree">
+            <svg viewBox="0 0 980 520" width="980" height="520" role="img" aria-label="LDAP Baumdiagramm">
+              <!-- edges -->
+              <line class="edge" x1="490" y1="80" x2="260" y2="180" />
+              <line class="edge" x1="490" y1="80" x2="720" y2="180" />
+
+              <line class="edge" x1="260" y1="180" x2="140" y2="280" />
+              <line class="edge" x1="260" y1="180" x2="260" y2="280" />
+              <line class="edge" x1="260" y1="180" x2="380" y2="280" />
+
+              <line class="edge" x1="720" y1="180" x2="720" y2="280" />
+
+              <!-- nodes -->
+              <rect class="node" x="430" y="40" rx="10" ry="10" width="120" height="40" />
+              <text x="490" y="66" text-anchor="middle">Root</text>
+
+              <rect class="node ou" x="200" y="160" rx="10" ry="10" width="120" height="40" />
+              <text x="260" y="186" text-anchor="middle">dc=schule,dc=de</text>
+
+              <rect class="node ou" x="660" y="160" rx="10" ry="10" width="120" height="40" />
+              <text x="720" y="186" text-anchor="middle">ou=policies</text>
+
+              <rect class="node ou" x="80" y="260" rx="10" ry="10" width="120" height="40" />
+              <text x="140" y="286" text-anchor="middle">ou=users</text>
+
+              <rect class="node ou" x="200" y="260" rx="10" ry="10" width="120" height="40" />
+              <text x="260" y="286" text-anchor="middle">ou=groups</text>
+
+              <rect class="node ou" x="320" y="260" rx="10" ry="10" width="120" height="40" />
+              <text x="380" y="286" text-anchor="middle">ou=devices</text>
+
+              <rect class="node leaf" x="80" y="360" rx="10" ry="10" width="200" height="44" />
+              <text x="180" y="388" text-anchor="middle">cn=Max Muster</text>
+
+              <rect class="node leaf" x="220" y="360" rx="10" ry="10" width="200" height="44" />
+              <text x="320" y="388" text-anchor="middle">cn=admins</text>
+
+              <rect class="node leaf" x="360" y="360" rx="10" ry="10" width="200" height="44" />
+              <text x="460" y="388" text-anchor="middle">cn=printer01</text>
+
+              <!-- example DN path -->
+              <text x="490" y="470" text-anchor="middle" class="mono">Beispiel-DN: cn=Max Muster,ou=users,dc=schule,dc=de</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Folie 5 ? Wie funktioniert LDAP? (1/2) -->
+        <section>
+          <h2>Wie funktioniert LDAP? <span class="badge">1/2</span></h2>
+          <ul>
+            <li>Client/Server-Modell: Client spricht mit LDAP-Server (Directory Service)</li>
+            <li><strong>Bind</strong>: Authentifizierung (anonym, einfach, SASL)</li>
+            <li><strong>Search</strong>: Suche ?ber Basis-DN, Suchumfang, Filter</li>
+            <li><strong>Compare</strong>: Attributwert(e) eines Eintrags pr?fen</li>
+          </ul>
+          <p class="dn mono small">Filter-Beispiel: (&amp;(objectClass=person)(|(sn=Muster)(givenName=Max)))</p>
+        </section>
+
+        <!-- Folie 6 ? Wie funktioniert LDAP? (2/2) -->
+        <section>
+          <h2>Wie funktioniert LDAP? <span class="badge">2/2</span></h2>
+          <ul>
+            <li><strong>Add</strong>: Neuen Eintrag anlegen</li>
+            <li><strong>Modify</strong>: Attribute hinzuf?gen/?ndern/l?schen</li>
+            <li><strong>Delete</strong>: Eintrag entfernen</li>
+            <li><strong>Unbind</strong>: Sitzung sauber beenden</li>
+          </ul>
+          <p class="muted small">Sicherheit: LDAPS/TLS, starke Bind-Methoden, granulare ACLs.</p>
+        </section>
+
+        <!-- Folie 7 ? Sicherheit (optional) -->
+        <section>
+          <h2>Sicherheit &amp; Best Practices</h2>
+          <ul>
+            <li>Immer TLS/LDAPS verwenden (389 StartTLS oder 636 LDAPS)</li>
+            <li>Least-Privilege-ACLs und Gruppen-basierte Rechte</li>
+            <li>Schemas konsistent halten, ?nderungen versionieren</li>
+            <li>Monitoring: Replikation, Latenz, Fehlercodes</li>
+          </ul>
+        </section>
+
+        <!-- Schlussfolie -->
+        <section data-background-color="#0e1117">
+          <h2 class="accent">Fragen?</h2>
+          <p class="subtitle">Danke f?r die Aufmerksamkeit.</p>
+          <p class="small">Tastatur: <span class="kbd">?</span> <span class="kbd">?</span> f?r Navigation, <span class="kbd">F</span> f?r Vollbild</p>
+        </section>
+
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        slideNumber: 'c/t',
+        transition: 'fade',
+        width: 1366,
+        height: 768
+      });
+    </script>
+  </body>
+</html>
